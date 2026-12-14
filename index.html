@@ -1,185 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>선택강좌 통합 관리</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>합격 확인소 | 나의 결과를 확인해요!</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
-:root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--white:#fff;--green:#047857;--red:#b91c1c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic",sans-serif}
-header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:30px max(22px,calc((100% - 1160px)/2))}
-header h1{margin:0 0 8px;font-size:27px}header p{margin:0;color:#dbeafe;font-size:14px}
-main{max-width:1160px;margin:24px auto;padding:0 18px 50px}
-.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #0f172a08}
-.panel h2{font-size:17px;margin:0 0 14px}
-.upload{border:2px dashed #93c5fd;background:#f8fbff;border-radius:14px;padding:25px;text-align:center}
-.upload strong{display:block;font-size:16px;margin-bottom:7px}.upload p{font-size:13px;color:var(--muted);margin:0 0 15px}
-input[type=file]{max-width:100%}button{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
-button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#eaf0f8;color:#1e293b}.green{background:var(--green)}
-.filelist{margin:12px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13px}.filelist li{padding:4px}
-.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.stat span{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.stat b{font-size:25px;color:var(--navy)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
-.toolbar input,.toolbar select{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:white;font-size:14px}
-.toolbar input{min-width:220px;flex:1}.toolbar select{min-width:180px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-.tab{background:#eef2ff;color:#334155;padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer;border:1px solid transparent}
-.tab.active{background:#1d4ed8;color:white}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
-table{width:100%;border-collapse:collapse;min-width:560px;background:white}
-th,td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
-th{background:#f8fafc;color:#475569;position:sticky;top:0}tbody tr:last-child td{border-bottom:0}
-.empty{text-align:center;color:var(--muted);padding:35px 12px;font-size:14px}
-.status{font-size:13px;margin-top:12px;line-height:1.6}.status.error{color:var(--red)}.status.ok{color:var(--green)}
-.hidden{display:none!important}.subject-head{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}
-.pill{font-size:12px;background:#dbeafe;color:#1e40af;padding:5px 9px;border-radius:999px}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}header h1{font-size:22px}.panel{padding:16px}}
+:root{--ink:#26304b;--muted:#78819a;--pink:#ff8fab;--purple:#9b8cff;--mint:#a8e6cf;--yellow:#ffe49a;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 12%,#ffe8ee 0 9%,transparent 28%),radial-gradient(circle at 90% 15%,#e7e4ff 0 10%,transparent 29%),linear-gradient(135deg,#fffaf2,#f5f4ff);padding:22px}
+.wrap{width:min(760px,100%);margin:0 auto}.top{text-align:center;padding:20px 12px 12px}.eyebrow{display:inline-block;background:#fff;border:1px solid #f3e8e7;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;color:#a16b82;letter-spacing:.04em}.hero{font-size:clamp(30px,7vw,48px);line-height:1.15;margin:16px 0 9px;font-weight:950;letter-spacing:-.06em}.hero em{font-style:normal;color:#ef7f9e}.sub{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+.card{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:28px;padding:clamp(20px,5vw,34px);box-shadow:0 18px 55px #655b8c14;margin:22px 0;backdrop-filter:blur(10px)}
+.upload{border:2px dashed #d8d2f4;background:#faf9ff;border-radius:20px;padding:18px;text-align:center}.upload strong{display:block;font-size:15px;margin-bottom:6px}.upload small{color:var(--muted);line-height:1.5}.file{display:block;margin:14px auto 0;max-width:100%;font-size:13px}
+.status{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#f5b85c}.dot.ready{background:#53c69a}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:23px}.field label{display:block;font-weight:800;font-size:13px;margin:0 0 8px 3px}.field input{width:100%;border:1.5px solid #e8e7f0;border-radius:15px;padding:15px 14px;font:inherit;font-size:16px;outline:none;background:#fff;transition:.2s}.field input:focus{border-color:#a99aff;box-shadow:0 0 0 4px #a99aff22}
+button{width:100%;border:0;border-radius:16px;padding:16px;margin-top:18px;background:linear-gradient(100deg,#ff91ad,#a18cff);color:white;font:inherit;font-weight:900;font-size:17px;box-shadow:0 9px 20px #ad8bdf45;cursor:pointer;transition:.18s}button:active{transform:scale(.985)}button:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;text-align:center;padding:25px 12px 12px}.result.show{display:block;animation:pop .45s ease}.result .emoji{font-size:56px}.result h2{font-size:clamp(26px,6vw,38px);margin:10px 0}.result p{color:var(--muted);margin:7px 0;line-height:1.6}.pill{display:inline-block;padding:8px 15px;border-radius:99px;background:#e5fbf1;color:#21845f;font-weight:900;margin-top:9px}.fail .pill{background:#fff1df;color:#b97827}.result.fail .emoji{filter:grayscale(.1)}
+.note{font-size:12px;color:#9299aa;text-align:center;line-height:1.6;margin:14px 8px}.mascot{font-size:26px;letter-spacing:8px;margin-top:12px}.footer{text-align:center;color:#a0a4b3;font-size:11px;padding:4px 0 20px}
+@keyframes pop{0%{opacity:0;transform:translateY(12px) scale(.96)}70%{transform:translateY(-3px) scale(1.01)}100%{opacity:1;transform:none}}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(760deg);opacity:.9}}
+@media(max-width:520px){body{padding:12px}.top{padding-top:12px}.card{border-radius:23px;padding:20px}.formgrid{grid-template-columns:1fr;gap:12px}.field input{padding:14px}.hero{margin-top:13px}}
 </style>
 </head>
 <body>
-<header><h1>선택강좌 통합 관리</h1><p>여러 반의 엑셀 파일을 한 번에 취합하고, 과목별 신청 학생을 확인하세요.</p></header>
-<main>
-<section class="panel">
-<h2>1. 반별 엑셀 파일 업로드</h2>
-<div class="upload">
-<strong>엑셀 파일을 선택하세요</strong>
-<p>여러 파일을 한 번에 선택할 수 있습니다. 각 파일의 ‘선택강좌’ 시트를 읽습니다.</p>
-<input id="files" type="file" accept=".xlsx,.xls,.xlsm" multiple>
-<div style="margin-top:15px"><button id="processBtn">파일 취합하기</button> <button id="resetBtn" class="secondary">초기화</button></div>
-<ul id="fileList" class="filelist"></ul>
+<div class="wrap">
+ <header class="top">
+  <div class="eyebrow">✦ MY RESULT CHECK ✦</div>
+  <h1 class="hero">두근두근!<br><em>합격 확인소</em> 🎓</h1>
+  <p class="sub">차근차근 입력하고 나의 결과를 확인해 보세요.<br>오늘의 행운이 반짝이길! ✨</p>
+  <div class="mascot">🌷 🐻 🍀</div>
+ </header>
+ <main class="card">
+  <div class="upload">
+   <strong>📁 합격자 명단 엑셀 파일 불러오기</strong>
+   <small>첫 번째 시트의 A열 학번 · B열 이름 · C열 합격여부를 읽어요.<br>파일은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</small>
+   <input class="file" id="excelFile" type="file" accept=".xlsx,.xls">
+   <div class="status"><span class="dot" id="dot"></span><span id="fileStatus">아직 엑셀 파일을 불러오지 않았어요.</span></div>
+  </div>
+  <div class="formgrid">
+   <div class="field"><label for="studentId">🪪 학번</label><input id="studentId" inputmode="numeric" autocomplete="off" placeholder="예: 10101" maxlength="10"></div>
+   <div class="field"><label for="studentName">💗 이름</label><input id="studentName" autocomplete="off" placeholder="이름을 입력하세요"></div>
+  </div>
+  <button id="checkBtn" disabled>내 합격 결과 확인하기 ✨</button>
+  <section class="result" id="result" aria-live="polite">
+   <div class="emoji" id="resultEmoji">🎉</div>
+   <h2 id="resultTitle"></h2>
+   <p id="resultMessage"></p>
+   <div class="pill" id="resultPill"></div>
+  </section>
+  <p class="note">※ 학번과 이름이 모두 일치해야 결과를 확인할 수 있습니다.<br>명단 파일은 담당자가 제공한 최신 파일인지 확인해 주세요.</p>
+ </main>
+ <div class="footer">A LITTLE LUCK, A BIG DREAM · 합격 확인소</div>
 </div>
-<div class="note">읽는 형식: ‘선택강좌’ 시트의 A열 학번(5자리), B열 이름, C열 선택과목. 첫 번째 행은 제목 행으로 보고 건너뜁니다. 파일은 이 브라우저 안에서 처리되며 별도 서버로 업로드되지 않습니다. 엑셀 처리를 위해 인터넷 연결이 필요합니다.</div>
-<div id="status" class="status"></div>
-</section>
-<section id="results" class="hidden">
-<div class="stats">
-<div class="stat"><span>업로드 파일</span><b id="fileCount">0</b></div>
-<div class="stat"><span>취합 학생-과목 건수</span><b id="recordCount">0</b></div>
-<div class="stat"><span>신청 학생 수</span><b id="studentCount">0</b></div>
-<div class="stat"><span>개설 선택과목 수</span><b id="subjectCount">0</b></div>
-</div>
-<section class="panel">
-<div class="toolbar">
-<h2 style="margin:0">2. 과목별 신청 현황</h2>
-<button id="downloadBtn" class="green">통합 엑셀 다운로드</button>
-</div>
-<div id="subjectTabs" class="tabs"></div>
-<div class="subject-head"><strong id="viewTitle">전체 신청 명단</strong><span id="viewCount" class="pill"></span></div>
-<div class="toolbar">
-<input id="search" placeholder="학번 또는 이름 검색">
-<select id="subjectFilter"><option value="">전체 과목</option></select>
-</div>
-<div class="tablewrap"><table><thead><tr><th style="width:18%">학번</th><th style="width:20%">이름</th><th>선택과목</th><th style="width:22%">원본 파일</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<div class="note">과목 탭을 누르면 해당 과목을 신청한 학생만 표시됩니다. 검색어와 과목 필터를 함께 사용할 수 있습니다.</div>
-</section>
-</section>
-</main>
 <script>
-const fileInput=document.getElementById('files');
-let records=[],sourceFiles=[],activeSubject='__ALL__';
-const $=id=>document.getElementById(id);
-fileInput.addEventListener('change',()=>{
-  $('fileList').innerHTML='';
-  [...fileInput.files].forEach(f=>{const li=document.createElement('li');li.textContent='• '+f.name;$('fileList').appendChild(li)});
-  $('status').textContent='';
+let records=[];
+const fileInput=document.getElementById('excelFile'), btn=document.getElementById('checkBtn');
+const statusText=document.getElementById('fileStatus'), dot=document.getElementById('dot');
+function clean(v){return String(v??'').trim().replace(/\.0$/,'');}
+fileInput.addEventListener('change',async e=>{
+ const f=e.target.files[0]; if(!f)return;
+ try{
+  if(typeof XLSX==='undefined') throw new Error('엑셀 읽기 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+  const data=await f.arrayBuffer(), book=XLSX.read(data,{type:'array'});
+  const sheet=book.Sheets[book.SheetNames[0]];
+  const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:''});
+  records=rows.slice(1).filter(r=>clean(r[0])&&clean(r[1])).map(r=>({id:clean(r[0]),name:clean(r[1]),pass:clean(r[2])}));
+  if(!records.length) throw new Error('A~C열에 학번, 이름, 합격여부가 있는지 확인해 주세요.');
+  statusText.textContent=`${f.name} · ${records.length}명 불러오기 완료`;
+  dot.classList.add('ready');btn.disabled=false;
+  document.getElementById('result').className='result';
+ }catch(err){records=[];btn.disabled=true;statusText.textContent=err.message;dot.classList.remove('ready');}
 });
-$('resetBtn').addEventListener('click',()=>{
-  fileInput.value='';$('fileList').innerHTML='';$('status').textContent='';
-  records=[];sourceFiles=[];$('results').classList.add('hidden');
-});
-function clean(v){return v===undefined||v===null?'':String(v).trim()}
-function normalizeId(v){
-  let s=clean(v);
-  if(!s)return '';
-  if(/^\d+(\.0+)?$/.test(s))s=String(Math.trunc(Number(s)));
-  return s.padStart(5,'0');
+function fireworks(){
+ const colors=['#ff8fab','#9b8cff','#ffd166','#78dcca','#ffb86b','#b7a7ff'];
+ for(let i=0;i<95;i++){
+  const el=document.createElement('i');el.className='confetti';
+  el.style.left=Math.random()*100+'vw';el.style.background=colors[i%colors.length];
+  el.style.borderRadius=Math.random()>.5?'50%':'2px';
+  el.style.setProperty('--drift',(Math.random()*260-130)+'px');
+  el.style.animationDuration=(2+Math.random()*1.7)+'s';
+  el.style.animationDelay=(Math.random()*.45)+'s';document.body.appendChild(el);
+  setTimeout(()=>el.remove(),4300);
+ }
 }
-$('processBtn').addEventListener('click',async()=>{
-  const files=[...fileInput.files];
-  if(!files.length){$('status').className='status error';$('status').textContent='먼저 엑셀 파일을 선택해 주세요.';return}
-  if(typeof XLSX==='undefined'){$('status').className='status error';$('status').textContent='엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';return}
-  $('processBtn').disabled=true;$('status').className='status';$('status').textContent='파일을 읽고 있습니다...';
-  let all=[],errors=[],loaded=[];
-  for(const file of files){
-    try{
-      const data=await file.arrayBuffer();
-      const wb=XLSX.read(data,{type:'array'});
-      const sheet=wb.Sheets['선택강좌'];
-      if(!sheet){errors.push(file.name+': ‘선택강좌’ 시트를 찾을 수 없음');continue}
-      const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:false});
-      let added=0;
-      for(let i=1;i<rows.length;i++){
-        const row=rows[i]||[];
-        const id=normalizeId(row[0]),name=clean(row[1]),subject=clean(row[2]);
-        if(!id&&!name&&!subject)continue;
-        if(!id||!name||!subject){errors.push(file.name+' '+(i+1)+'행: 학번·이름·선택과목 중 빈 항목이 있어 제외');continue}
-        all.push({id,name,subject,source:file.name});added++;
-      }
-      loaded.push(file.name+' ('+added+'건)');
-    }catch(e){errors.push(file.name+': 파일을 읽지 못함')}
-  }
-  // 같은 학번·이름·과목이 여러 파일에 중복된 경우 최초 항목만 유지
-  const seen=new Set(),unique=[];
-  let duplicates=0;
-  for(const r of all){const key=[r.id,r.name,r.subject].join('|');if(seen.has(key)){duplicates++;continue}seen.add(key);unique.push(r)}
-  records=unique;sourceFiles=loaded;
-  $('processBtn').disabled=false;
-  if(!records.length){
-    $('results').classList.add('hidden');$('status').className='status error';
-    $('status').textContent='취합할 데이터가 없습니다. 시트 이름과 A~C열 구성을 확인해 주세요.'+(errors.length?' '+errors.join(' / '):'');return;
-  }
-  $('results').classList.remove('hidden');
-  const msg=['취합 완료: '+loaded.length+'개 파일, '+records.length+'건'];
-  if(duplicates)msg.push('중복 '+duplicates+'건은 제외');
-  if(errors.length)msg.push('확인 필요 '+errors.length+'건: '+errors.join(' / '));
-  $('status').className='status '+(errors.length?'':'ok');$('status').textContent=msg.join(' · ');
-  render();
+btn.addEventListener('click',()=>{
+ const id=clean(document.getElementById('studentId').value), name=clean(document.getElementById('studentName').value);
+ const box=document.getElementById('result');
+ if(!id||!name){alert('학번과 이름을 모두 입력해 주세요!');return;}
+ const found=records.find(r=>r.id===id&&r.name===name);
+ box.className='result show';
+ if(!found){
+  box.classList.add('fail');document.getElementById('resultEmoji').textContent='🔎';
+  document.getElementById('resultTitle').textContent='명단을 찾을 수 없어요';
+  document.getElementById('resultMessage').textContent='학번과 이름을 다시 확인해 주세요. 띄어쓰기나 숫자도 확인해 주세요!';
+  document.getElementById('resultPill').textContent='정보를 다시 확인해 주세요';
+ }else{
+  const pass=found.pass.includes('합격')&&!found.pass.includes('불합격');
+  box.classList.toggle('fail',!pass);
+  document.getElementById('resultEmoji').textContent=pass?'🎉🏆🎊':'🌱💪';
+  document.getElementById('resultTitle').textContent=pass?'축하합니다! 합격이에요!':'아쉽지만 다음 기회에!';
+  document.getElementById('resultMessage').textContent=pass?'그동안의 노력이 멋진 결과로 이어졌어요. 정말 수고 많았어요!':'결과를 확인했어요. 도전한 것만으로도 충분히 의미 있어요.';
+  document.getElementById('resultPill').textContent=found.pass||'합격여부 미기재';
+  if(pass)fireworks();
+ }
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
-function subjects(){return [...new Set(records.map(r=>r.subject))].sort((a,b)=>a.localeCompare(b,'ko'))}
-function render(){
-  const subs=subjects(),students=new Set(records.map(r=>r.id));
-  $('fileCount').textContent=sourceFiles.length;$('recordCount').textContent=records.length;
-  $('studentCount').textContent=students.size;$('subjectCount').textContent=subs.length;
-  const tabs=[['__ALL__','전체 보기'],...subs.map(s=>[s,s])];
-  $('subjectTabs').innerHTML='';
-  tabs.forEach(([key,label])=>{const b=document.createElement('button');b.className='tab'+(activeSubject===key?' active':'');b.textContent=label+(key==='__ALL__'?'':' ('+records.filter(r=>r.subject===key).length+')');b.onclick=()=>{activeSubject=key;render()};$('subjectTabs').appendChild(b)});
-  const filter=$('subjectFilter'),old=filter.value;
-  filter.innerHTML='<option value="">전체 과목</option>'+subs.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join('');
-  filter.value=subs.includes(old)?old:'';
-  drawTable();
-}
-function drawTable(){
-  const q=$('search').value.trim().toLowerCase(),filter=$('subjectFilter').value;
-  let list=records.filter(r=>(activeSubject==='__ALL__'||r.subject===activeSubject)&&(!filter||r.subject===filter)&&(!q||r.id.toLowerCase().includes(q)||r.name.toLowerCase().includes(q)||r.subject.toLowerCase().includes(q)));
-  list.sort((a,b)=>a.subject.localeCompare(b.subject,'ko')||a.id.localeCompare(b.id,'ko'));
-  $('viewTitle').textContent=activeSubject==='__ALL__'?'전체 신청 명단':activeSubject+' 신청 학생';
-  $('viewCount').textContent=list.length+'건';
-  $('tbody').innerHTML='';
-  if(!list.length){$('tbody').innerHTML='<tr><td colspan="4" class="empty">표시할 학생이 없습니다.</td></tr>';return}
-  list.forEach(r=>{const tr=document.createElement('tr');[r.id,r.name,r.subject,r.source].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('tbody').appendChild(tr)});
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('search').addEventListener('input',drawTable);$('subjectFilter').addEventListener('change',drawTable);
-$('downloadBtn').addEventListener('click',()=>{
-  if(!records.length)return;
-  const wb=XLSX.utils.book_new();
-  const sorted=[...records].sort((a,b)=>a.subject.localeCompare(b.subject,'ko')||a.id.localeCompare(b.id,'ko'));
-  const main=[['학번','이름','선택과목','원본 파일'],...sorted.map(r=>[r.id,r.name,r.subject,r.source])];
-  const ws=XLSX.utils.aoa_to_sheet(main);ws['!cols']=[{wch:12},{wch:14},{wch:24},{wch:32}];
-  XLSX.utils.book_append_sheet(wb,ws,'통합명단');
-  const summary=[['선택과목','신청 인원'],...subjects().map(s=>[s,records.filter(r=>r.subject===s).length])];
-  const sum=XLSX.utils.aoa_to_sheet(summary);sum['!cols']=[{wch:24},{wch:14}];XLSX.utils.book_append_sheet(wb,sum,'과목별현황');
-  subjects().forEach((s,idx)=>{
-    const rows=[['학번','이름','선택과목','원본 파일'],...sorted.filter(r=>r.subject===s).map(r=>[r.id,r.name,r.subject,r.source])];
-    const sh=XLSX.utils.aoa_to_sheet(rows);sh['!cols']=[{wch:12},{wch:14},{wch:24},{wch:32}];
-    let name=s.replace(/[\\/?*\[\]:]/g,' ').slice(0,31)||('과목'+(idx+1));
-    let base=name,n=1;while(wb.SheetNames.includes(name))name=(base.slice(0,27)+'_'+n++);
-    XLSX.utils.book_append_sheet(wb,sh,name);
-  });
-  XLSX.writeFile(wb,'선택강좌_통합결과.xlsx');
-});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!btn.disabled)btn.click();});
 </script>
-</body>
-</html>
+</body></html>
